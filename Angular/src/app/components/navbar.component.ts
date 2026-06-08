@@ -1,45 +1,24 @@
-import { Component, inject, signal } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
-import { AuthService } from '../../services/auth.service';
+import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink],
   template: `
     <nav class="navbar">
       <div class="navbar-inner container">
         <a routerLink="/" class="brand">
-          <span class="brand-icon">$</span>
-          <span class="brand-text">Kyles Casino</span>
+          <span class="brand-icon"><i class='fas fa-car-alt'></i></span>
         </a>
 
-        @if (auth.isLoggedIn()) {
-
-        @if(auth.userRole() ==='admin'){
-          <a routerLink="/admin" class="settings">
-            <span class="">Admin</span>
+          <a routerLink="/search" class="search">
+            <span class="">Search</span>
           </a>
-        }
-        @else{
-          <a routerLink="/settings" class="settings">
-            <span class="">Settings</span>
-          </a>
-          }
-        
+          
           <div class="nav-right">
-            <span class="greeting">{{ auth.userName() }}</span>
-            <span class="balance">{{ auth.balance() }}</span>
-            <button class="btn btn-ghost btn-sm" (click)="auth.logout()">
-              Sign out
-            </button>
+            <span class="greeting">Cars :3</span>
           </div>
-        } @else {
-          <div class="nav-right">
-            <a routerLink="/login" routerLinkActive="active" class="nav-link">Sign in</a>
-            <a routerLink="/register" class="btn btn-primary btn-sm">Register</a>
-          </div>
-        }
       </div>
     </nav>
   `,
@@ -73,8 +52,8 @@ import { AuthService } from '../../services/auth.service';
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 32px;
-      height: 32px;
+      width: 2rem;
+      height: 2rem;
       border-radius: var(--radius-sm);
       background: var(--color-accent);
       color: #fff;
@@ -111,5 +90,5 @@ import { AuthService } from '../../services/auth.service';
   `],
 })
 export class NavbarComponent {
-  readonly auth = inject(AuthService);
+  
 }
